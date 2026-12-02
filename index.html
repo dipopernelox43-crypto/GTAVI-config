@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA VI FPS CALCULATOR</title>
+<style>
+:root{--bg:#090817;--panel:rgba(17,17,39,.91);--panel2:#10132b;--line:rgba(255,118,184,.25);--txt:#fff7fb;--muted:#c0b5d2;--red:#ff4d91;--cyan:#54e5ff;--green:#7df0bb;--amber:#ffd078;--violet:#9a6bff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--txt);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif;background:#090817;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,rgba(8,7,24,.12),rgba(8,7,24,.94)),radial-gradient(ellipse at 18% 0%,rgba(255,69,143,.33),transparent 38%),radial-gradient(ellipse at 88% 12%,rgba(70,199,255,.25),transparent 34%),linear-gradient(135deg,#15102f 0%,#11132c 42%,#080817 100%)}
+body:after{content:"";position:fixed;inset:auto 0 0;height:34vh;z-index:-2;opacity:.27;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(75,220,255,.35) 28px 29px),linear-gradient(90deg,transparent 49.8%,rgba(255,83,166,.4) 50%,transparent 50.2%);mask-image:linear-gradient(to top,black,transparent)}
+.wrap{max-width:1160px;margin:auto;padding:26px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:42px}
+.logo{font-weight:1000;letter-spacing:2px;font-size:15px;text-shadow:0 0 20px rgba(255,77,145,.4)}
+.logo span{color:#ff65a7}
+.tag{font-size:10px;letter-spacing:1.6px;color:#d7cce8;border:1px solid rgba(100,220,255,.35);background:rgba(12,16,39,.55);padding:8px 12px;border-radius:20px;backdrop-filter:blur(10px)}
+.hero{position:relative;padding:38px 34px 34px;border:1px solid rgba(255,130,190,.25);border-radius:24px;overflow:hidden;margin-bottom:22px;background:linear-gradient(105deg,rgba(18,13,39,.94),rgba(29,20,55,.62)),radial-gradient(ellipse at 90% 20%,rgba(255,77,145,.45),transparent 42%)}
+.hero:after{content:"VI";position:absolute;right:4%;top:-48px;font-size:clamp(170px,28vw,330px);font-weight:1000;line-height:1;color:rgba(255,255,255,.045);font-style:italic;pointer-events:none}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:3px;text-shadow:0 0 16px rgba(84,229,255,.55)}
+.hero h1{position:relative;z-index:1;font-size:clamp(38px,6.5vw,68px);line-height:.98;letter-spacing:-2px;margin:14px 0 16px;text-transform:uppercase;text-shadow:0 5px 25px rgba(0,0,0,.4)}
+.hero h1 span{background:linear-gradient(90deg,#ff5e9f,#ffb16c 60%,#62e5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{position:relative;z-index:1;color:#d1c5df;max-width:720px;margin:0}
+.notice{border:1px solid rgba(255,208,120,.35);background:rgba(54,39,23,.72);color:#f4dfb6;padding:14px 16px;border-radius:13px;font-size:12px;margin:20px 0 22px;backdrop-filter:blur(10px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.card{background:linear-gradient(145deg,rgba(23,24,53,.94),rgba(12,15,34,.96));border:1px solid rgba(132,119,190,.28);border-radius:19px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(12px)}
+.card h2{font-size:16px;margin:0 0 18px;letter-spacing:.5px}
+.field{margin-bottom:15px}.field:last-child{margin:0}
+label{display:block;font-weight:750;margin-bottom:7px;color:#f8eefa}
+input,select{width:100%;padding:12px;border-radius:10px;background:rgba(7,10,27,.88);border:1px solid rgba(135,135,190,.34);color:var(--txt);font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(84,229,255,.1)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{color:var(--muted);font-size:11px;margin-top:5px}
+.btn{border:0;border-radius:11px;padding:13px 16px;font-weight:900;letter-spacing:.4px;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.12)}
+.primary{background:linear-gradient(100deg,#ff438d,#ff765f);color:white;width:100%;margin-top:5px;box-shadow:0 8px 25px rgba(255,65,135,.22)}
+.secondary{background:rgba(47,48,86,.95);color:white;border:1px solid rgba(124,141,208,.25)}
+.results{grid-column:1/-1}
+.resulttop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.status{border:1px solid rgba(84,229,255,.35);background:rgba(17,67,84,.28);color:var(--cyan);font-size:10px;letter-spacing:1px;padding:6px 10px;border-radius:20px}
+.fpsbox{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin:16px 0}
+.metric{background:linear-gradient(145deg,rgba(8,12,30,.95),rgba(18,18,44,.95));border:1px solid rgba(133,130,193,.25);border-radius:13px;padding:16px}
+.metric strong{display:block;font-size:clamp(22px,4vw,34px);line-height:1.2}
+.metric span{color:var(--muted);font-size:11px}
+.range{background:linear-gradient(90deg,#ff5a9c,#66e6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.explain{background:rgba(8,12,29,.75);border:1px solid rgba(133,130,193,.23);border-radius:13px;padding:15px;margin-top:12px}
+.explain h3{margin:0 0 8px;font-size:14px}.explain p{color:var(--muted);font-size:12px;margin:5px 0}
+.bar{height:8px;background:#282744;border-radius:10px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff4e94,#ffb36b,#54e5ff);width:50%;box-shadow:0 0 14px rgba(84,229,255,.4)}
+.actions{display:flex;gap:10px;margin-top:15px}.actions button{flex:1}
+.foot{font-size:11px;color:#958ba9;margin-top:27px;text-align:center}
+.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:#ff819e}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.results{grid-column:auto}.two{grid-template-columns:1fr}.fpsbox{grid-template-columns:1fr 1fr}.fpsbox .metric:first-child{grid-column:1/-1}.top{align-items:flex-start;flex-direction:column}.hero{padding:28px 22px}.hero:after{right:-2%;top:5px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="logo">GTA VI <span>FPS CALCULATOR</span></div><div class="tag">UNOFFICIAL ESTIMATOR · 2026</div></header>
+<section class="hero"><div class="eyebrow">WELCOME TO VICE CITY · HARDWARE CHECK</div><h1>Твой ПК готов<br><span>к GTA VI?</span></h1><p>Укажи комплектующие и параметры игры — получи ориентировочный диапазон FPS, оценку узких мест и рекомендации по апгрейду.</p></section>
+<div class="notice"><b>Важно:</b> Rockstar пока не опубликовала официальную PC-версию и системные требования GTA VI. Поэтому результат ниже — экспериментальная оценка, а не настоящий тест игры и не гарантия FPS. Не покупай комплектующие только на основании этого прогноза.</div>
+<div class="grid">
+<section class="card"><h2>01 / Комплектующие ПК</h2>
+<div class="field"><label for="cpu">Процессор</label><input id="cpu" placeholder="Например: Ryzen 5 5600X"></div>
+<div class="field"><label for="cpuTier">Уровень процессора</label><select id="cpuTier"><option value="0.68">Старый / начальный (4 ядра и слабее)</option><option value="0.82">Бюджетный (например, Ryzen 5 2600 / i5-8400)</option><option value="1" selected>Средний (например, Ryzen 5 5600 / i5-12400)</option><option value="1.12">Выше среднего (например, Ryzen 7 5800X / i5-13600)</option><option value="1.23">Мощный (например, Ryzen 7 7800X3D / i7-14700K)</option></select><div class="hint">Выбирай класс по производительности, а не только по названию.</div></div>
+<div class="field"><label for="gpu">Видеокарта</label><select id="gpu">
+<option value="0.30">Встроенная графика / очень слабая</option>
+<option value="0.48">GTX 1050 Ti / RX 560</option><option value="0.58">GTX 1650 / RX 570</option>
+<option value="0.70">GTX 1660 / RX 590</option><option value="0.82">RTX 2060 / RX 6600</option>
+<option value="0.94">RTX 3060 12GB / RX 6700 XT</option><option value="1.00" selected>RTX 3060 Ti / RTX 4060 / RX 7600</option>
+<option value="1.18">RTX 3070 / RTX 4060 Ti / RX 7700 XT</option><option value="1.38">RTX 4070 / RX 7800 XT</option>
+<option value="1.62">RTX 4070 Ti Super / RX 7900 XT</option><option value="1.90">RTX 4080 Super / RX 7900 XTX</option><option value="2.25">RTX 4090</option><option value="1.05">Другая — близко к среднему классу</option>
+</select></div>
+<div class="two"><div class="field"><label for="ram">ОЗУ</label><select id="ram"><option value="0.65">8 ГБ</option><option value="0.88">12 ГБ</option><option value="1" selected>16 ГБ</option><option value="1.06">24 ГБ</option><option value="1.10">32 ГБ</option><option value="1.12">64 ГБ</option></select></div>
+<div class="field"><label for="vram">Видеопамять</label><select id="vram"><option value="4">4 ГБ</option><option value="6">6 ГБ</option><option value="8" selected>8 ГБ</option><option value="10">10 ГБ</option><option value="12">12 ГБ</option><option value="16">16 ГБ</option><option value="24">24 ГБ</option></select></div></div>
+<div class="two"><div class="field"><label for="disk">Накопитель</label><select id="disk"><option value="ssd" selected>SSD</option><option value="hdd">HDD</option><option value="unknown">Не знаю</option></select></div>
+<div class="field"><label for="brand">Видеокарта</label><select id="brand"><option>NVIDIA</option><option>AMD</option><option>Intel</option></select></div></div>
+</section>
+<section class="card"><h2>02 / Желаемые настройки игры</h2>
+<div class="field"><label for="res">Разрешение</label><select id="res"><option value="0.72">1280×720 (720p)</option><option value="1" selected>1920×1080 (1080p)</option><option value="0.72">2560×1440 (1440p)</option><option value="0.48">3840×2160 (4K)</option></select></div>
+<div class="field"><label for="quality">Качество графики</label><select id="quality"><option value="1.18">Низкое — приоритет FPS</option><option value="1" selected>Среднее — баланс</option><option value="0.78">Высокое</option><option value="0.60">Ультра</option></select></div>
+<div class="field"><label for="upscale">Масштабирование</label><select id="upscale"><option value="1">Выкл.</option><option value="1.12">Quality</option><option value="1.24">Balanced</option><option value="1.38">Performance</option></select><div class="hint">DLSS / FSR / XeSS — доступность и эффект в GTA VI для ПК пока неизвестны. Это условная поправка модели.</div></div>
+<div class="field"><label for="rt">Трассировка лучей</label><select id="rt"><option value="1" selected>Выкл.</option><option value="0.72">Вкл. (условная нагрузка)</option></select></div>
+<div class="field"><label for="goal">Цель по FPS</label><select id="goal"><option>30 FPS</option><option selected>60 FPS</option><option>90 FPS</option><option>120 FPS</option><option>144 FPS</option></select></div>
+<div class="field"><label for="mode">Что важнее?</label><select id="mode"><option>Максимальная производительность</option><option selected>Стабильная игра</option><option>Красивая графика</option></select></div>
+<button class="btn primary" id="calc">РАССЧИТАТЬ ПРИМЕРНЫЙ FPS</button>
+</section>
+<section class="card results" id="results"><div class="resulttop"><h2>03 / Результат оценки</h2><span class="status">ПРЕДВАРИТЕЛЬНАЯ МОДЕЛЬ</span></div>
+<div class="fpsbox"><div class="metric"><strong class="range" id="fps">—</strong><span>Ориентировочный диапазон FPS · не бенчмарк</span></div><div class="metric"><strong id="verdict">Заполни ПК</strong><span>Оценка цели</span></div><div class="metric"><strong id="target">60 FPS</strong><span>Твоя цель</span></div></div>
+<div class="explain"><h3>Что может ограничивать систему</h3><p id="bottleneck">После расчёта здесь появятся подсказки.</p><div class="bar"><i id="bar"></i></div><p id="advice">Укажи свои комплектующие и нажми кнопку расчёта.</p></div>
+<div class="actions"><button class="btn secondary" id="copy">Скопировать результат</button><button class="btn secondary" id="txt">Скачать TXT</button></div>
+<p class="hint">Модель использует условные классы производительности и поправки разрешения/графики. Она не основана на измерениях GTA VI на ПК, поскольку официальные PC-бенчмарки и требования не опубликованы.</p>
+</section></div>
+<footer>Неофициальный фанатский калькулятор. Не связан с Rockstar Games или Take-Two Interactive. Названия GTA и Grand Theft Auto принадлежат правообладателям.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let report='';
+function calculate(){
+ const gpu=+$('gpu').value,cpu=+$('cpuTier').value,ram=+$('ram').value,vram=+$('vram').value;
+ const res=+$('res').value,q=+$('quality').value,up=+$('upscale').value,rt=+$('rt').value;
+ const disk=$('disk').value,goal=parseInt($('goal').value),mode=$('mode').value;
+ // Deliberately broad illustrative model, not measured GTA VI performance.
+ let base=42*Math.pow(gpu,0.82)*Math.pow(cpu,0.22)*ram*res*q*up*rt;
+ if(vram<8)base*=0.83;if(vram<6)base*=0.82;if(disk==='hdd')base*=0.92;
+ if(mode==='Максимальная производительность')base*=1.08;
+ if(mode==='Красивая графика')base*=0.92;
+ let low=Math.max(8,Math.round(base*0.68/5)*5),high=Math.max(low+5,Math.round(base*1.18/5)*5);
+ const mid=(low+high)/2;
+ let verdict,cls;
+ if(high<goal){verdict='Сложно';cls='bad';}
+ else if(low>=goal){verdict='Вероятно';cls='good';}
+ else{verdict='На грани';cls='warn';}
+ $('fps').textContent=low+'–'+high;
+ $('verdict').textContent=verdict;$('verdict').className=cls;
+ $('target').textContent=goal+' FPS';
+ let issues=[];
+ if(ram<0.9)issues.push('мало оперативной памяти');
+ if(vram<8)issues.push('ограниченный объём видеопамяти');
+ if(cpu<0.85)issues.push('процессор начального уровня');
+ if(gpu<0.7)issues.push('слабая видеокарта для современной тяжёлой игры');
+ if(disk==='hdd')issues.push('HDD может ухудшить загрузки и вызвать подгрузки');
+ $('bottleneck').textContent=issues.length?issues.join('; ')+'.':'По выбранным категориям явных слабых мест модель не выявила.';
+ $('bar').style.width=Math.min(100,Math.max(8,mid/180*100))+'%';
+ $('advice').textContent=high<goal?'Попробуй снизить разрешение и качество графики. Но это не гарантирует достижение цели.':low<goal?'Диапазон пересекает твою цель: возможны просадки. Рассматривай более низкие настройки или цель FPS.':'По условной модели цель выглядит достижимой; реальный результат может существенно отличаться.';
+ report='GTA VI FPS CALCULATOR — ПРЕДВАРИТЕЛЬНАЯ ОЦЕНКА\nПроцессор: '+($('cpu').value||'не указан')+'\nКласс CPU: '+$('cpuTier').selectedOptions[0].text+'\nGPU: '+$('gpu').selectedOptions[0].text+'\nОЗУ: '+$('ram').selectedOptions[0].text+'\nVRAM: '+$('vram').selectedOptions[0].text+'\nНакопитель: '+disk+'\nРазрешение: '+$('res').selectedOptions[0].text+'\nГрафика: '+$('quality').selectedOptions[0].text+'\nМасштабирование: '+$('upscale').selectedOptions[0].text+'\nТрассировка лучей: '+$('rt').selectedOptions[0].text+'\nОценка FPS: '+low+'–'+high+'\nОценка цели: '+verdict+'\nОграничения: '+$('bottleneck').textContent+'\n\nВАЖНО: неофициальная модель, не основана на реальном PC-бенчмарке GTA VI. Официальные требования и PC-версия не подтверждены Rockstar на дату создания этой версии.';
+ $('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('calc').addEventListener('click',calculate);
+$('copy').addEventListener('click',async()=>{if(!report)calculate();try{await navigator.clipboard.writeText(report);$('copy').textContent='СКОПИРОВАНО';setTimeout(()=>$('copy').textContent='Скопировать результат',1500)}catch(e){alert('Скопировать не удалось — скачай TXT.')}});
+$('txt').addEventListener('click',()=>{if(!report)calculate();let a=document.createElement('a'),u=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='gta6-fps-estimate.txt';a.click();URL.revokeObjectURL(u)});
+calculate();
+</script></body></html>
